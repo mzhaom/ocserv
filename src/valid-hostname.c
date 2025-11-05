@@ -30,11 +30,11 @@ unsigned int valid_hostname(const char *host)
 
 	p = host;
 
-	if (*p == '-')
+	if (*p == '-' || *p == '.')
 		return 0;
 
 	while (*p != 0) {
-		if (!(isalnum(*p)) && !(*p == '-'))
+		if (!(isalnum(*p)) && !(*p == '-') && !(*p == '.'))
 			return 0;
 		p++;
 	}
