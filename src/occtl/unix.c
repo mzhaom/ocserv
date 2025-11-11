@@ -1353,6 +1353,15 @@ static int common_info_cmd(UserListRep *args, FILE *out, cmd_params_st *params)
 				   shorten(args->user[i]->safe_id.data,
 					   args->user[i]->safe_id.len, 1),
 				   1);
+		t = args->user[i]->session_start_time;
+		tm = localtime_r(&t, &_tm);
+		strftime(str_since, sizeof(str_since), DATE_TIME_FMT, tm);
+		print_time_ival7(tmpbuf, time(NULL), t);
+		print_single_value_ex(out, params, "Session start time",
+				      str_since, tmpbuf, 1);
+		if (HAVE_JSON(params))
+			print_single_value_int(out, params,
+					       "raw_session_start_time", t, 1);
 
 		print_single_value(out, params, "TLS ciphersuite",
 				   args->user[i]->tls_ciphersuite, 1);

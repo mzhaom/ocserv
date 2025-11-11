@@ -80,6 +80,7 @@ message user_info_rep
 
 	required bytes safe_id = 32; /* a value derived from the cookie */
 	required string vhost = 33;
+	required uint64 session_start_time = 34;
 }
 
 message user_list_rep
