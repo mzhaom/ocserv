@@ -1,0 +1,27 @@
+#!/bin/sh
+set -e
+
+#DEBHELPER#
+
+case "$1" in
+    purge)
+        # Remove system user on purge
+        if getent passwd ocserv > /dev/null 2>&1; then
+            deluser --system ocserv || true
+        fi
+        
+        # Remove directories on purge
+        rm -rf /var/lib/ocserv || true
+        ;;
+
+    remove|upgrade|failed-upgrade|abort-install|abort-upgrade|disappear)
+        ;;
+
+    *)
+        echo "postrm called with unknown argument \`$1'" >&2
+        exit 1
+        ;;
+esac
+
+exit 0
+

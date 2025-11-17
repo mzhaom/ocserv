@@ -103,3 +103,22 @@ tests/cstp-recv
 tests/html-escape
 tests/proxyproto-v1
 tests/url-escape
+
+# Debian packaging artifacts
+debian/files
+debian/.debhelper/
+debian/tmp/
+debian/*-stamp
+debian/*.substvars
+debian/*.log
+debian/debhelper-build-stamp
+debian/ocserv/
+debian/ocserv-doc/
+debian/ocserv-dbgsym/
+*.deb
+*.ddeb
+*.udeb
+*.dsc
+*.changes
+*.buildinfo
+*.upload

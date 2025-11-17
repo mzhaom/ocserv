@@ -1,0 +1,38 @@
+#!/bin/sh
+set -e
+
+#DEBHELPER#
+
+case "$1" in
+    configure)
+        # Create ocserv system user if it doesn't exist
+        if ! getent passwd ocserv > /dev/null 2>&1; then
+            adduser --system --group --home /var/lib/ocserv \
+                --no-create-home --gecos "OpenConnect VPN Server" ocserv
+        fi
+
+        # Create necessary directories
+        mkdir -p /var/lib/ocserv
+        mkdir -p /etc/ocserv
+        
+        # Set proper ownership
+        chown ocserv:ocserv /var/lib/ocserv
+        chmod 750 /var/lib/ocserv
+        
+        if [ -d /etc/ocserv ]; then
+            chown root:ocserv /etc/ocserv
+            chmod 750 /etc/ocserv
+        fi
+        ;;
+
+    abort-upgrade|abort-remove|abort-deconfigure)
+        ;;
+
+    *)
+        echo "postinst called with unknown argument \`$1'" >&2
+        exit 1
+        ;;
+esac
+
+exit 0
+

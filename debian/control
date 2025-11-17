@@ -1,0 +1,64 @@
+Source: ocserv
+Section: net
+Priority: optional
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Build-Depends: debhelper-compat (= 13),
+               dh-autoreconf,
+               pkg-config,
+               libgnutls28-dev (>= 3.3.0),
+               libev-dev,
+               libreadline-dev,
+               libpam0g-dev,
+               liblz4-dev,
+               libseccomp-dev,
+               libnl-route-3-dev,
+               libkrb5-dev,
+               libradcli-dev (>= 1.2.5),
+               libcurl4-gnutls-dev,
+               libcjose-dev,
+               libjansson-dev,
+               liboath-dev,
+               libprotobuf-c-dev,
+               libtalloc-dev,
+               protobuf-c-compiler,
+               gperf,
+               ipcalc-ng,
+               ronn,
+               nettle-dev (>= 2.7)
+Standards-Version: 4.6.2
+Homepage: https://ocserv.openconnect-vpn.net/
+Vcs-Git: https://gitlab.com/openconnect/ocserv.git
+Vcs-Browser: https://gitlab.com/openconnect/ocserv
+Rules-Requires-Root: no
+
+Package: ocserv
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: iptables | nftables, gnutls-bin
+Suggests: ocserv-doc
+Description: OpenConnect VPN server
+ OpenConnect server (ocserv) is an SSL VPN server that is compatible
+ with the OpenConnect SSL VPN client and CISCO's AnyConnect SSL VPN.
+ .
+ It provides a secure VPN server that follows the openconnect protocol
+ and is compatible with multiple platforms including mobile devices.
+ .
+ The server includes:
+  * Support for username/password authentication (via PAM or Radius)
+  * Support for certificate authentication
+  * Support for two-factor authentication
+  * DTLS for improved performance
+  * Compression support
+  * Support for multiple authentication backends
+
+Package: ocserv-doc
+Section: doc
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: OpenConnect VPN server - documentation
+ OpenConnect server (ocserv) is an SSL VPN server that is compatible
+ with the OpenConnect SSL VPN client and CISCO's AnyConnect SSL VPN.
+ .
+ This package contains the documentation for ocserv.
+

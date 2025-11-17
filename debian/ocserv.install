@@ -1,0 +1,9 @@
+usr/sbin/ocserv
+usr/sbin/ocserv-worker
+usr/libexec/ocserv-fw
+usr/bin/occtl
+usr/bin/ocpasswd
+usr/share/man/man8/ocserv.8
+usr/share/man/man8/ocpasswd.8
+usr/share/man/man8/occtl.8
+

@@ -1,0 +1,64 @@
+#!/usr/bin/make -f
+
+# Uncomment this to turn on verbose mode.
+#export DH_VERBOSE=1
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export DEB_CFLAGS_MAINT_APPEND = -Wall
+
+%:
+	dh $@ --with autoreconf
+
+override_dh_auto_configure:
+	dh_auto_configure -- \
+		--enable-seccomp \
+		--enable-systemd \
+		--with-pam \
+		--with-radius \
+		--with-gssapi \
+		--with-lz4 \
+		--with-protobuf \
+		--with-liboath \
+		--without-maxmind \
+		--without-geoip \
+		--without-local-talloc \
+		--without-local-protobuf
+
+override_dh_auto_test:
+	# Skip tests during build - many require root/network access
+	@echo "Skipping tests during package build"
+
+override_dh_install:
+	dh_install
+	# Move sample configs to examples directory
+	mkdir -p debian/ocserv/usr/share/doc/ocserv/examples
+	if [ -f debian/ocserv/etc/ocserv/ocserv.conf ] ; then \
+		mv debian/ocserv/etc/ocserv/ocserv.conf debian/ocserv/usr/share/doc/ocserv/examples/ ; \
+	fi
+	# Install systemd service file
+	install -D -m 644 doc/systemd/standalone/ocserv.service \
+		debian/ocserv/lib/systemd/system/ocserv.service
+
+override_dh_installdocs:
+	dh_installdocs
+	# Install additional documentation
+	install -D -m 644 doc/sample.config \
+		debian/ocserv/usr/share/doc/ocserv/examples/sample.config
+	install -D -m 644 doc/sample.passwd \
+		debian/ocserv/usr/share/doc/ocserv/examples/sample.passwd
+	if [ -f doc/README-radius.md ] ; then \
+		install -D -m 644 doc/README-radius.md \
+			debian/ocserv-doc/usr/share/doc/ocserv-doc/README-radius.md ; \
+	fi
+	if [ -f doc/README-oidc.md ] ; then \
+		install -D -m 644 doc/README-oidc.md \
+			debian/ocserv-doc/usr/share/doc/ocserv-doc/README-oidc.md ; \
+	fi
+
+override_dh_fixperms:
+	dh_fixperms
+	# Ensure ocserv binary has appropriate permissions
+	if [ -f debian/ocserv/usr/sbin/ocserv ] ; then \
+		chmod 755 debian/ocserv/usr/sbin/ocserv ; \
+	fi
+

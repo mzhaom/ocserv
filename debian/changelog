@@ -1,0 +1,5 @@
+ocserv (1.3.0-1) unstable; urgency=medium
+
+  * Initial Debian package
+
+ -- Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>  Mon, 17 Nov 2025 18:09:33 +0000
